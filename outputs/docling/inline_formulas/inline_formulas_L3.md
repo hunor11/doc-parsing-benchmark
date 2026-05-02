@@ -1,0 +1,9 @@
+## Inline Formulas - Level 3 (Complex)
+
+This document embeds complex inline formulas - chained expressions, vector notation, conditional membership, and pipe-character conflicts - at high density across multiple paragraphs. Five or more formulas appear per paragraph with minimal prose separation.
+
+For all , the posterior probability is modelled as , where is the logistic function and is the weight vector. The decision boundary is the hyperplane , which partitions into two half-spaces. Regularised training minimises , where the penalty controls the -norm of the solution. x ∈ R d P ( y = 1∣ x ) σ ( w x + ⊤ b ) σ ( z ) = 1+ e -z 1 w ∈ R d { x : w x + ⊤ b = 0} R d L ( w ) + λ ∥ w ∥ 2 2 λ ∥ w ∥ 2 2 ℓ 2
+
+The multihead attention output is , where each head operates on a projected subspace of dimension . The conditional distribution factorises autoregressively as , with each factor computed from the hidden state . The total number of learnable parameters across all heads is , which simplifies to when and share dimensions. MHA( Q , K , V ) = Concat( h , …, h ) W 1 H O h = i Attention( QW , KW , VW ) i Q i K i V d = k d / H model P ( y ∣ x ) P ( y ∣ y , x ) ∏ t =1 T t &lt; t h ∈ t R d model ( d ⋅ ∑ i =1 H model d + k d ⋅ k d model ) 2 Hd d k model W i Q W i V
+
+A document region is assigned a label by the classifier . The normalised edit distance between ground truth and prediction is , where denotes the Levenshtein distance. For a corpus of documents the macro-averaged score is , and the variance quantifies stability across the test set. r ∈ y ^ Y f : R → d Y g p NED( g , p ) = 1 max(∣ g ∣,∣ p ∣) ED( g , p ) ED(⋅, ⋅) N = S ˉ NED( g , p ) N 1 ∑ i =1 N i i Var( ) = S ˉ ( S -N 2 1 ∑ i =1 N i ) S ˉ 2
