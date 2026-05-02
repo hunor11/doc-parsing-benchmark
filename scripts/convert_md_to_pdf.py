@@ -24,9 +24,9 @@ from bs4 import BeautifulSoup, NavigableString, Tag
 from playwright.sync_api import sync_playwright
 
 
-TEMPLATES_DIR = Path(__file__).resolve().parent / "templates"
-PDF_OUTPUT_DIR = Path(__file__).resolve().parent / "pdf_output"
-MD_OUTPUT_DIR = Path(__file__).resolve().parent / "md_output"
+TEMPLATES_DIR = Path(__file__).resolve().parent.parent / "templates"
+PDF_OUTPUT_DIR = Path(__file__).resolve().parent.parent / "pdfs"
+MD_OUTPUT_DIR = Path(__file__).resolve().parent.parent / "gt"
 
 # ---------------------------------------------------------------------------
 # CSS for the PDF rendering
