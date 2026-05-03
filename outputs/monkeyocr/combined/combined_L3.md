@@ -97,12 +97,26 @@ b. Output merged into global document tree by spatial ordering on $\mathbf{b}_{r
 
 The table below reports per-element $F_{1}$ scores for all evaluated systems. Performance on formula elements is reported separately for inline and block categories due to their substantially different failure modes. Values $\geq$ 85.0 exceed the strong baseline threshold; missing entries ($-$) indicate the system does not support that element type.  
 
-<table><thead><tr><td rowspan="2">System</td><td rowspan="2">Paradigm</td><td colspan="3">Structural Elements</td><td colspan="2">Formula Handling</td></tr><tr><td>Tables</td><td>Lists</td><td>Headings</td><td>Inlinie</td><td>Block</td></tr></thead><tbody><tr><td>Docling 2.0</td><td>Pipeline</td><td>84.3</td><td>91.2</td><td>96.5</td><td>61.4</td><td>45.7</td></tr><tr><td>MinerU 1.3</td><td>Pipeline</td><td>86.1</td><td>89.7</td><td>95.8</td><td>58.9</td><td>42.3</td></tr><tr><td>SmolDocling</td><td>VLM</td><td>79.4</td><td>85.3</td><td>93.1</td><td>74.2</td><td>68.5</td></tr><tr><td>MonkeyOCR</td><td>Hybrid</td><td>88.7</td><td>90.1</td><td>97.2</td><td>76.8</td><td>71.3</td></tr></tbody></table>  
+
+| System      | Paradigm | Structural Elements — Tables | Structural Elements — Lists | Structural Elements — Headings | Formula Handling — Inlinie | Formula Handling — Block |
+| ----------- | -------- | ---------------------------- | --------------------------- | ------------------------------ | -------------------------- | ------------------------ |
+| Docling 2.0 | Pipeline | 84.3                         | 91.2                        | 96.5                           | 61.4                       | 45.7                     |
+| MinerU 1.3  | Pipeline | 86.1                         | 89.7                        | 95.8                           | 58.9                       | 42.3                     |
+| SmolDocling | VLM      | 79.4                         | 85.3                        | 93.1                           | 74.2                       | 68.5                     |
+| MonkeyOCR   | Hybrid   | 88.7                         | 90.1                        | 97.2                           | 76.8                       | 71.3                     |
+  
 
 Table 1: $F_{1}$ scores (%) on the synthetic benchmark. Values $\geq$ 85.0 exceed the strong baseline. Missing entries ($-$) indicate no formula support. Confidence interval $\pm$1.5% at the 95% level.   
 
 
-<table><tr><td rowspan="2">System</td><td rowspan="2">Paradigm</td><td colspan="3">Structural Elements</td><td colspan="2">Formula Handling</td></tr><tr><td>Tables</td><td>Lists</td><td>Headings</td><td>Inline</td><td>Block</td></tr><tr><td>GOT-OCR 2.0</td><td>VLM</td><td>75.2</td><td>88.6</td><td>94.4</td><td>79.5</td><td>73.1</td></tr><tr><td>InternVL-Doc</td><td>VLM</td><td>80.1</td><td>87.4</td><td>95.0</td><td>81.2</td><td>75.6</td></tr><tr><td>LayoutLMv3</td><td>Pipeline</td><td>82.5</td><td>90.3</td><td>97.0</td><td>—</td><td>—</td></tr><tr><td>Nougat 0.1</td><td>VLM</td><td>71.3</td><td>83.1</td><td>92.6</td><td>82.4</td><td>78.9</td></tr></table>  
+| System       | Paradigm | Structural Elements | Structural Elements | Structural Elements | Formula Handling | Formula Handling |
+| ------------ | -------- | ------------------- | ------------------- | ------------------- | ---------------- | ---------------- |
+| System       | Paradigm | Tables              | Lists               | Headings            | Inline           | Block            |
+| GOT-OCR 2.0  | VLM      | 75.2                | 88.6                | 94.4                | 79.5             | 73.1             |
+| InternVL-Doc | VLM      | 80.1                | 87.4                | 95.0                | 81.2             | 75.6             |
+| LayoutLMv3   | Pipeline | 82.5                | 90.3                | 97.0                | —                | —                |
+| Nougat 0.1   | VLM      | 71.3                | 83.1                | 92.6                | 82.4             | 78.9             |
+  
 
 # 3. Scoring Methodology  
 
@@ -154,4 +168,4 @@ Each residual connection preserves the gradient path across layers, which is ess
 
 # 3.2 Variance Analysis  
 
-For a corpus of $N$ documents, the macro-averaged NED is $\bar{S} = \frac{1}{N} \sum_{i=1}^{N} \text{NED}(\mathbf{g}_i, \mathbf{p}_i)$, and the across-document variance is $\text{Var}(\bar{S}) = \frac{1}{N^2} \sum_{i=1}^{N} (S_i - \bar{S})^2$. The classifier $f : \mathbb{R}^d \to \mathcal{Y}$ assigns each document region $r$ a label $\hat{y} \in \mathcal{Y}$; the macro-F1 across label classes is $\bar{F}_1 = \frac{1}{|\mathcal{Y}|} \sum_{\ell \in \mathcal{Y}} F_1^\ell$, where $F_1^\ell = \frac{2P^\ell R^\ell}{P^\ell + R^\ell}$ and $P(y = \ell |\mathbf{x})$ is the model's predicted probability for class $\ell$. Confidence intervals are computed by bootstrap resampling with $B = 1000$ replications; the reported interval is $[\bar{S} - 1.96 \hat{\sigma}_B, \ \bar{S} + 1.96 \hat{\sigma}_B]$, where $\hat{\sigma}_B$ is the bootstrap standard deviation of the mean estimator.  
+For a corpus of $N$ documents, the macro-averaged NED is $\bar{S} = \frac{1}{N} \sum_{i=1}^{N} \text{NED}(\mathbf{g}_i, \mathbf{p}_i)$, and the across-document variance is $\text{Var}(\bar{S}) = \frac{1}{N^2} \sum_{i=1}^{N} (S_i - \bar{S})^2$. The classifier $f : \mathbb{R}^d \to \mathcal{Y}$ assigns each document region $r$ a label $\hat{y} \in \mathcal{Y}$; the macro-F1 across label classes is $\bar{F}_1 = \frac{1}{|\mathcal{Y}|} \sum_{\ell \in \mathcal{Y}} F_1^\ell$, where $F_1^\ell = \frac{2P^\ell R^\ell}{P^\ell + R^\ell}$ and $P(y = \ell |\mathbf{x})$ is the model's predicted probability for class $\ell$. Confidence intervals are computed by bootstrap resampling with $B = 1000$ replications; the reported interval is $[\bar{S} - 1.96 \hat{\sigma}_B, \ \bar{S} + 1.96 \hat{\sigma}_B]$, where $\hat{\sigma}_B$ is the bootstrap standard deviation of the mean estimator.

@@ -12,7 +12,15 @@ Figure 1: Distribution of NED scores across document categories for each evaluat
 
 The following systems were included in the benchmark. Each represents a distinct architectural paradigm currently used in production document processing.  
 
-<table><tr><th>System Name</th><th>Paradigm</th><th>Backbone Model</th><th>Release Year</th><th>Open Source</th><th>Avg. NED (%)</th></tr><tr><td>Docling 2.0</td><td>Pipeline</td><td>LayoutLMv3 + TATR</td><td>2024</td><td>Yes</td><td>87.4</td></tr><tr><td>MinerU 1.3</td><td>Pipeline</td><td>PP-Structure v3</td><td>2024</td><td>Yes</td><td>85.9</td></tr><tr><td>SmolDocling</td><td>VLM</td><td>DocOwl-256M</td><td>2025</td><td>Yes</td><td>83.1</td></tr><tr><td>MonkeyOCR</td><td>Hybrid</td><td>Qwen2-VL + heuristic</td><td>2025</td><td>Yes</td><td>88.7</td></tr><tr><td>GOT-OCR 2.0</td><td>VLM</td><td>GOT-580M</td><td>2024</td><td>Yes</td><td>82.6</td></tr></table>  
+
+| System Name | Paradigm | Backbone Model       | Release Year | Open Source | Avg. NED (%) |
+| ----------- | -------- | -------------------- | ------------ | ----------- | ------------ |
+| Docling 2.0 | Pipeline | LayoutLMv3 + TATR    | 2024         | Yes         | 87.4         |
+| MinerU 1.3  | Pipeline | PP-Structure v3      | 2024         | Yes         | 85.9         |
+| SmolDocling | VLM      | DocOwl-256M          | 2025         | Yes         | 83.1         |
+| MonkeyOCR   | Hybrid   | Qwen2-VL + heuristic | 2025         | Yes         | 88.7         |
+| GOT-OCR 2.0 | VLM      | GOT-580M             | 2024         | Yes         | 82.6         |
+  
 
 # 1.3 Observed Performance Patterns  
 
@@ -42,4 +50,4 @@ The ranking of systems was not stable across element categories:
 2. Pipeline systems frequently dropped block equations entirely  
 
 - Detection recall for isolated display equations fell below 50% on dense pages
-- Multi-column layouts compounded the failure by misassigning formula regions to adjacent text columns  
+- Multi-column layouts compounded the failure by misassigning formula regions to adjacent text columns

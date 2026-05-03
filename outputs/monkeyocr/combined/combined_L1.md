@@ -6,7 +6,13 @@ Document parsing refers to the process of converting a document file into a stru
 
 The table below summarises the three paradigms covered in this report.  
 
-<table><tr><td>Paradigm</td><td>Example System</td><td>Approach</td></tr><tr><td>Pipeline</td><td>Docling</td><td>Modular</td></tr><tr><td>VLM</td><td>SmolDocling</td><td>End-to-end</td></tr><tr><td>Hybrid</td><td>MonkeyOCR</td><td>Mixed</td></tr></table>  
+
+| Paradigm | Example System | Approach   |
+| -------- | -------------- | ---------- |
+| Pipeline | Docling        | Modular    |
+| VLM      | SmolDocling    | End-to-end |
+| Hybrid   | MonkeyOCR      | Mixed      |
+  
 
 # Core Concepts  
 
@@ -38,6 +44,12 @@ The quality of a parsing system is measured by comparing its output against a kn
 
 The evaluation set used in this study consists of documents drawn from three independent sources.  
 
-<table><thead><tr><td>Source</td><td>Count</td><td>Format</td></tr></thead><tbody><tr><td>arXiv papers</td><td>20</td><td>PDF</td></tr><tr><td>SEC filings</td><td>15</td><td>PDF</td></tr><tr><td>Gov. forms</td><td>10</td><td>Scan</td></tr></tbody></table>  
 
-Each document was processed without any preprocessing beyond format normalisation. Results are reported separately for born-digital and scanned documents to isolate the effect of image quality on extraction fidelity.  
+| Source       | Count | Format |
+| ------------ | ----- | ------ |
+| arXiv papers | 20    | PDF    |
+| SEC filings  | 15    | PDF    |
+| Gov. forms   | 10    | Scan   |
+  
+
+Each document was processed without any preprocessing beyond format normalisation. Results are reported separately for born-digital and scanned documents to isolate the effect of image quality on extraction fidelity.

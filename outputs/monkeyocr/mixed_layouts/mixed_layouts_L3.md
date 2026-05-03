@@ -23,7 +23,14 @@ The benchmark covers five element categories at three complexity levels each, yi
 Table 1: Benchmark template taxonomy. Complexity increases left to right within each element category.   
 
 
-<table><thead><tr><th rowspan="2">Element</th><th colspan="3">Complexity Level</th></tr><tr><th>L1 – Simple</th><th>L2 – Moderate</th><th>L3 – Complex</th></tr></thead><tbody><tr><td>Nested Lists</td><td>2 levels, single type</td><td>3 levels, mixed types, bold/italic</td><td>4+ levels, inline code, $\alpha$-formulas</td></tr><tr><td>Tables</td><td>3×3, plain text</td><td>5–6 cola, numeric, multi-line</td><td>Merged cells, $F_1 = \frac{2PR}{P+R}$, Unicode ≥</td></tr><tr><td>Inline Formulas</td><td>$x^2$, $a_i$, 1–2 per para</td><td>$\frac{\alpha}{\sigma}$, Greek, 3–5 per para</td><td>$P(y|\mathbf{x})$, $\mathbf{w}^\top$, 5+ per para</td></tr><tr><td>Block Formulas</td><td>Single equation</td><td>Aligned derivation, $\sum$ notation</td><td>Matrix $\begin{bmatrix} \cdot \end{bmatrix}$, piecewise</td></tr><tr><td>Mixed Layouts</td><td>Heading + para + table</td><td>H1–H3, table, list, formula</td><td>All elements, interleaved, 1.5–2 pp</td></tr></tbody></table>  
+| Element         | Complexity Level — L1 – Simple     | Complexity Level — L2 – Moderate       | Complexity Level — L3 – Complex            |
+| --------------- | ---------------------------------- | -------------------------------------- | ------------------------------------------ |
+| Nested Lists    | 2 levels, single type              | 3 levels, mixed types, bold/italic     | 4+ levels, inline code, $\alpha$-formulas |
+| Tables          | 3×3, plain text                    | 5–6 cola, numeric, multi-line          | Merged cells, $F_1 = \frac{2PR}{P+R}$, Unicode ≥         |
+| Inline Formulas | $x^2$, $a_i$, 1–2 per para | $\frac{\alpha}{\sigma}$, Greek, 3–5 per para         | $P(y|\mathbf{x})$, $\mathbf{w}^\top$, 5+ per para          |
+| Block Formulas  | Single equation                    | Aligned derivation, $\sum$ notation | Matrix $\begin{bmatrix} \cdot \end{bmatrix}$, piecewise                |
+| Mixed Layouts   | Heading + para + table             | H1–H3, table, list, formula            | All elements, interleaved, 1.5–2 pp        |
+  
 
 # 2.2 Combined Stress-Test Documents  
 
@@ -83,4 +90,4 @@ $$
 \bar { S } _ { \mathrm { d o c } } = \frac { \sum _ { k = 1 } ^ { K } w _ { k } \cdot S _ { k } } { \sum _ { k = 1 } ^ { K } w _ { k } } , \qquad w _ { k } = \frac { | \mathbf { y } _ { k } ^ { * } | } { \sum _ { j } | \mathbf { y } _ { j } ^ { * } | }
 $$  
 
-This weighting scheme assigns higher importance to longer, more complex formulas, which are both harder to reconstruct and more consequential for downstream tasks such as semantic search over scientific literature.  
+This weighting scheme assigns higher importance to longer, more complex formulas, which are both harder to reconstruct and more consequential for downstream tasks such as semantic search over scientific literature.

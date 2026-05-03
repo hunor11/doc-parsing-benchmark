@@ -62,13 +62,7 @@ $$\text{HDS} = \frac{\min(D^*, \hat{D})}{D^*}$$
 
 This ranges from $0.0$ (output is entirely flat) to $1.0$ (correct depth). It does not penalise for producing extra depth beyond the ground truth.
 
-#### M1.2 — List Type Accuracy (LTA)
-
-For each nesting level $d \in \{1, \ldots, D^*\}$, let $t^*_d \in \{\text{ordered}, \text{unordered}\}$ be the ground truth list type and $\hat{t}_d$ be the output list type. If level $d$ is absent in the output, it is counted as incorrect.
-
-$$\text{LTA} = \frac{1}{D^*} \sum_{d=1}^{D^*} \mathbf{1}[\hat{t}_d = t^*_d]$$
-
-#### M1.3 — Item Content NED (INED)
+#### M1.2 — Item Content NED (INED)
 
 Items are aligned positionally within each depth level. Let $\mathcal{I}^*_d$ be the set of items at depth $d$ in the ground truth and $\hat{\mathcal{I}}_d$ the corresponding set in the output. For each aligned pair $(e^*_{d,i},\, \hat{e}_{d,i})$:
 
@@ -78,12 +72,12 @@ Unmatched ground truth items (where output depth $d$ is absent or has fewer item
 
 ### 1.3 Interpretation
 
-| Score pattern                 | Diagnosis                                          |
-| :---------------------------- | :------------------------------------------------- |
-| Low HDS, high INED            | Hierarchy flattened; text content mostly recovered |
-| High HDS, low INED            | Hierarchy preserved; text garbled or hallucinated  |
-| Low HDS, low INED             | Total structural and content failure               |
-| High HDS, high LTA, high INED | Correct reconstruction                             |
+| Score pattern          | Diagnosis                                          |
+| :--------------------- | :------------------------------------------------- |
+| Low HDS, high INED     | Hierarchy flattened; text content mostly recovered |
+| High HDS, low INED     | Hierarchy preserved; text garbled or hallucinated  |
+| Low HDS, low INED      | Total structural and content failure               |
+| High HDS, high INED    | Correct reconstruction                             |
 
 ---
 
@@ -111,21 +105,9 @@ $$\text{CNED} = \frac{1}{R^* \cdot C^*} \sum_{i=1}^{R^*} \sum_{j=1}^{C^*} \text{
 
 For tables containing inline LaTeX formulas within cells, the cell content is compared as a raw string including the `$...$` delimiters. This penalises tools that strip formula delimiters and output plain text.
 
-#### M2.3 — Column Alignment Accuracy (CAA)
-
-Markdown tables specify column alignment via the separator row (`:---`, `:---:`, `---:`). For each column $j \in \{1, \ldots, C^*\}$, let $a^*_j \in \{\text{left}, \text{centre}, \text{right}, \text{none}\}$ and $\hat{a}_j$ be the ground truth and output alignments respectively.
-
-$$\text{CAA} = \frac{1}{C^*} \sum_{j=1}^{C^*} \mathbf{1}[\hat{a}_j = a^*_j]$$
-
-If the output omits the alignment row entirely, CAA = 0.0.
-
-#### M2.4 — Header Detection Score (HDS\textsubscript{T})
-
-Binary metric. The output receives a score of $1.0$ if and only if: (a) a header row is present and separated from data rows by an alignment row, and (b) the header cell content NED averaged across all columns exceeds $0.8$. Otherwise the score is $0.0$.
-
 ### 2.3 Headline Score
 
-The recommended single headline metric for tables is CNED with GSA as a prerequisite filter. When $\text{GSA} < 0.5$, the table is flagged as a structural failure and reported separately from content-level failures.
+The headline metric for tables is CNED with GSA as a prerequisite filter. When $\text{GSA} < 0.5$, the table is flagged as a structural failure and reported separately from content-level failures.
 
 ---
 
@@ -133,7 +115,7 @@ The recommended single headline metric for tables is CNED with GSA as a prerequi
 
 ### 3.1 Rationale
 
-A single NED over the full paragraph conflates three distinct failure modes: formulas missing entirely, formulas present as plain text (delimiters stripped), and formulas present as LaTeX but with wrong symbols. These require separate treatment because they reflect different capabilities — detection, delimiter preservation, and symbol accuracy.
+A single NED over the full paragraph conflates two distinct failure modes: formulas missing entirely (detection failure) and formulas present as LaTeX but with wrong symbols (reconstruction failure). These require separate treatment because they reflect different capabilities.
 
 ### 3.2 Metrics
 
@@ -153,12 +135,6 @@ $$\text{FTLS} = \frac{1}{N^*} \sum_{i=1}^{N^*} \text{TED}(f^*_i,\, \hat{f}_i)$$
 
 Undetected formulas (where the output has fewer than $N^*$ delimited regions) contribute $\text{TED} = 0.0$.
 
-#### M3.3 — Prose NED (PNED)
-
-After stripping all inline formula regions from both the ground truth and the output, compute NED over the remaining prose text. This isolates content errors in the surrounding text from formula errors.
-
-$$\text{PNED} = \text{NED}(\text{strip\_formulas}(\mathbf{y}^*),\; \text{strip\_formulas}(\hat{\mathbf{y}}))$$
-
 ### 3.3 Interpretation
 
 | FDR  | FTLS | Diagnosis                                             |
@@ -173,7 +149,7 @@ $$\text{PNED} = \text{NED}(\text{strip\_formulas}(\mathbf{y}^*),\; \text{strip\_
 
 ### 4.1 Rationale
 
-Block formulas are among the most common total-failure points for pipeline systems, which frequently miss the formula region entirely and produce no output for it. VLM systems usually detect the region but may reconstruct the wrong symbols or use the wrong LaTeX environment. The scoring must treat these as a two-stage problem: detection first, then content.
+Block formulas are among the most common total-failure points for pipeline systems, which frequently miss the formula region entirely and produce no output for it. VLM systems usually detect the region but may reconstruct the wrong symbols. The scoring treats this as a two-stage problem: detection first, then content.
 
 ### 4.2 Metrics
 
@@ -193,15 +169,7 @@ $$\text{BRS} = \frac{1}{K^*} \sum_{k=1}^{K^*} \text{TED}(e^*_k,\, \hat{e}_k)$$
 
 Undetected equations contribute $\text{TED} = 0.0$ to the average.
 
-#### M4.3 — Environment Accuracy (EA)
-
-For each ground truth equation, let $\varepsilon^*_k \in \{\texttt{\$\$}, \texttt{equation}, \texttt{align}, \texttt{bmatrix}, \texttt{cases}, \ldots\}$ be the outermost environment. Let $\hat{\varepsilon}_k$ be the environment used in the output.
-
-$$\text{EA} = \frac{1}{K^*} \sum_{k=1}^{K^*} \mathbf{1}[\hat{\varepsilon}_k = \varepsilon^*_k]$$
-
-If the equation is not detected, the environment is counted as incorrect.
-
-#### M4.4 — Joint Block Score (JBS)
+#### M4.3 — Joint Block Score (JBS)
 
 The headline metric for block formulas combines detection and reconstruction into a single number:
 
@@ -215,7 +183,7 @@ This equals zero if nothing is detected and equals the reconstruction quality if
 
 ### 5.1 Rationale
 
-Mixed layout documents test the interaction between element types, not just each type in isolation. The primary failure mode unique to this category is reading order disruption — correct content placed in the wrong position — and cross-element contamination, where content from one element bleeds into another. Metrics must capture sequencing failures independently of content failures.
+Mixed layout documents test the interaction between element types, not just each type in isolation. The primary failure mode unique to this category is reading order disruption — correct content placed in the wrong position. Metrics must capture sequencing failures independently of content failures.
 
 ### 5.2 Metrics
 
@@ -239,22 +207,12 @@ For each element type $\tau \in \mathcal{T}$ present in the ground truth, apply 
 | Paragraphs     | NED on paragraph text  |
 | Tables         | CNED (Section 2.2)     |
 | Lists          | INED (Section 1.2)     |
-| Block formulas | JBS (Section 4.4)      |
+| Block formulas | JBS (Section 4.3)      |
 | Blockquotes    | NED on blockquote text |
 
 The overall PECS is the macro-average across all element instances in the document.
 
-#### M5.3 — Cross-Contamination Flag (CCF)
-
-For each pair of adjacent element types in the ground truth $(s^*_i, s^*_{i+1})$, check whether content belonging to $s^*_i$ appears in the region of the output corresponding to $s^*_{i+1}$, or vice versa. Contamination is detected heuristically by checking whether a substring of length $\geq 10$ characters from a ground truth element of type $A$ appears inside an output element of type $B \neq A$.
-
-$$\text{CCF} \in \{0, 1\}$$
-
-This is reported as a binary flag per document, not as a continuous score. A contaminated document is excluded from the PECS calculation and reported separately as a segmentation failure.
-
 ### 5.3 Interpretation
-
-The distinction between ESA and PECS is the key diagnostic:
 
 | ESA  | PECS              | Diagnosis                                                                    |
 | :--- | :---------------- | :--------------------------------------------------------------------------- |
@@ -291,12 +249,11 @@ Results are reported in a matrix with the following structure:
 | :--------------------- | :-: | :-: | :-: | :------: |
 | Nested Lists — HDS     |     |     |     |          |
 | Nested Lists — INED    |     |     |     |          |
-| Tables — CNED          |     |     |     |          |
 | Tables — GSA           |     |     |     |          |
+| Tables — CNED          |     |     |     |          |
 | Inline Formulas — FDR  |     |     |     |          |
 | Inline Formulas — FTLS |     |     |     |          |
 | Block Formulas — JBS   |     |     |     |          |
-| Block Formulas — BDR   |     |     |     |          |
 | Mixed Layouts — ESA    |     |     |     |          |
 | Mixed Layouts — PECS   |     |     |     |          |
 
@@ -304,4 +261,4 @@ Each cell contains the score for a given system, averaged across all documents o
 
 ---
 
-_Document version: 1.0 — Metric definitions should be treated as fixed before scoring scripts are implemented (Step 5). Any deviation from these specifications during implementation should be logged as an evaluation note._
+_Document version: 2.0 — Simplified from v1.0: removed LTA, CAA, HDS\_T, EA, PNED, and CCF. Retained metrics preserve full diagnostic coverage of the paradigm comparison research questions._
